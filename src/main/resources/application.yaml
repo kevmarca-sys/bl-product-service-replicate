@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: bl-product-service-replicate
+  datasource:
+    # H2 en MODO ARCHIVO (no en memoria): se crea sola en ./data/products-replica.mv.db
+    # al levantar el servicio, y los datos sobreviven al apagarlo y volverlo a levantar.
+    url: jdbc:h2:file:./data/products-replica
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update   # crea/actualiza la tabla PRODUCTOS a partir de ProductEntity
+    open-in-view: false
+  h2:
+    console:
+      enabled: true      # http://localhost:8082/h2-console
+      path: /h2-console
+
+# Retardo artificial (ms) antes de cada respuesta de /products. Por defecto 0.
+# Para probar el timeout del BFF (escenario E8): --app.delay-ms=3000
+app:
+  delay-ms: 0
+
+logging:
+  level:
+    ec.cat: INFO
